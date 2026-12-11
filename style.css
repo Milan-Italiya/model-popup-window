@@ -1,0 +1,135 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 12px 22px;
+    background: #333;
+    color: white;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #555;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    padding: 15px;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal box */
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transform: translateY(-30px) scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.overlay.active .modal {
+    transform: translateY(0) scale(1);
+}
+
+.modal h2 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.modal p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    color: #555;
+    font-size: 25px;
+    padding: 3px 8px;
+}
+
+.close-btn:hover {
+    background: #eee;
+    color: #222;
+}
+
+/* Form */
+#modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#modal-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+#modal-form input:focus {
+    border-color: #333;
+}
+
+#modal-form button {
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .modal {
+        padding: 25px 20px;
+    }
+}
